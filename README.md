@@ -17,14 +17,14 @@
 
 ## 技术栈
 
-* 基于微软.NET 9.0开发，支持 sqlserver、mysql  等主流数据库，ORM  采用国内开源 ORM  框架 SqlSugar ；
+* 基于微软.NET 10.0开发，支持 sqlserver、mysql  等主流数据库，ORM  采用国内开源 ORM  框架 SqlSugar ；
 * 前端采用 bootstrap、adminlte、layer、bootstrap-datetimepicker、bootstrap-table、bootstrap-select等；
 * 后端采用 asp.net mvc core、fluentValidation、nlog、Jil、DI、Ganss 、雪花算法、Xunit、npoi等；
 
 |  版本   | 分支  |
 |  ----  | ----  |
-| netcore9.0  | master |
+| netcore10.0  | master |
 
 ## 申明
 
-* 本项目仅供个人学习使用，商业授权请联系kopSoft原作者。
+* 本项目仅供个人学习使用。
