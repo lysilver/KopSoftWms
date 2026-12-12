@@ -128,7 +128,20 @@
                 reject(error);
             });
         });
-    }
+    },
+    $axiosdelete: function (url, data) {
+        return new Promise(function (resolve, reject) {
+            axios.delete(url, data, {
+                headers: {
+                    'promise': 'promise'
+                }
+            }).then(function (response) {
+                resolve(response);
+            }).catch(function (error) {
+                reject(error);
+            });
+        });
+    },
 };
 var yl = {
     table: function (id, url, obj, method, key, singleSelect, DeptId, sortName, sortOrder) {

@@ -18,16 +18,17 @@ namespace YL.Utils.Pub
         /// <param name="workerId"></param>
         public static void InitId(ushort workerId = 0)
         {
-            var options = new Yitter.IdGenerator.IdGeneratorOptions(workerId);
-            options.WorkerIdBitLength = 10;
+            var options = new Yitter.IdGenerator.IdGeneratorOptions(workerId)
+            {
+                WorkerIdBitLength = 10
+            };
             YitIdHelper.SetIdGenerator(options);
         }
 
         // options.WorkerIdBitLength = 10;
         public static IdGenerator GetInstance()
         {
-            if (_snowflake == null)
-                _snowflake = new IdGenerator(0);
+            _snowflake ??= new IdGenerator(0);
             return _snowflake;
         }
 

@@ -239,7 +239,7 @@ namespace KopSoftWms.Controllers
         /// </summary>
         /// <param name="id">主表id</param>
         /// <returns></returns>
-        [HttpGet]
+        [HttpDelete]
         [OperationLog(LogType.delete)]
         public IActionResult Delete(string id)
         {
@@ -258,7 +258,7 @@ namespace KopSoftWms.Controllers
         /// </summary>
         /// <param name="id">明细id</param>
         /// <returns></returns>
-        [HttpGet]
+        [HttpDelete]
         [OperationLog(LogType.delete)]
         public IActionResult DeleteDetail(string id)
         {

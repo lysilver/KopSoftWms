@@ -143,11 +143,9 @@ namespace YL.NetCoreApp.Extensions
                        problemDetails.Status = 500;
                        problemDetails.Detail = exception.ExceptionToString();
                    }
-                   await Task.Factory.StartNew(() =>
-                   {
-                       context.Response.StatusCode = problemDetails.Status.Value;
-                       context.Response.WriteJson(problemDetails, "application/problem+json");
-                   });
+                   context.Response.StatusCode = problemDetails.Status.Value;
+                   // , "application/problem+json"
+                   await context.Response.WriteAsJsonAsync(problemDetails);
                });
            });
         }

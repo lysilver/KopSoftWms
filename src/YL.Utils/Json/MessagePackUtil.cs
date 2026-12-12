@@ -12,11 +12,6 @@ namespace YL.Utils.Json
             return MessagePackSerializer.ConvertToJson(MessagePackSerializer.Serialize(obj));
         }
 
-        public static string MpToJson2<T>(this T t)
-        {
-            return MessagePackSerializer.SerializeToJson(t);
-        }
-
         public static T MpToObj<T>(this string obj)
         {
             return MessagePackSerializer.Deserialize<T>(MessagePackSerializer.ConvertFromJson(obj));

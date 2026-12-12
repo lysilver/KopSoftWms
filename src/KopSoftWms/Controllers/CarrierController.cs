@@ -85,7 +85,7 @@ namespace KopSoftWms.Controllers
             }
         }
 
-        [HttpGet]
+        [HttpDelete]
         [OperationLog(LogType = LogType.delete)]
         public IActionResult Delete(string id)
         {

@@ -47,8 +47,6 @@ namespace YL.NetCoreApp.Extensions
         {
             if (services.Count(x => x.ServiceType == typeof(IHttpContextAccessor)) == 0)
                 services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
-            if (services.Count(x => x.ServiceType == typeof(IActionContextAccessor)) == 0)
-                services.AddSingleton<IActionContextAccessor, ActionContextAccessor>();
             return services;
         }
 
@@ -66,16 +64,16 @@ namespace YL.NetCoreApp.Extensions
             return services;
         }
 
-        public static IServiceCollection AddUrlHelper(this IServiceCollection services)
-        {
-            services
-                .AddSingleton<IActionContextAccessor, ActionContextAccessor>()
-                .AddScoped(it =>
-                    it
-                        .GetRequiredService<IUrlHelperFactory>()
-                        .GetUrlHelper(it.GetRequiredService<IActionContextAccessor>().ActionContext));
-            return services;
-        }
+        //public static IServiceCollection AddUrlHelper(this IServiceCollection services)
+        //{
+        //    services
+        //        .AddSingleton<IActionContextAccessor, ActionContextAccessor>()
+        //        .AddScoped(it =>
+        //            it
+        //                .GetRequiredService<IUrlHelperFactory>()
+        //                .GetUrlHelper(it.GetRequiredService<IActionContextAccessor>().ActionContext));
+        //    return services;
+        //}
 
         /// <summary>
         /// Configuration
@@ -100,7 +98,7 @@ namespace YL.NetCoreApp.Extensions
 
         public static IServiceCollection AddXss(this IServiceCollection services)
         {
-            return services.AddSingleton(typeof(Xss));
+            return services.AddSingleton<Xss>();
         }
 
         /// <summary>
@@ -123,21 +121,12 @@ namespace YL.NetCoreApp.Extensions
             return services.AddResponseCompression(options =>
             {
                 options.Providers.Add<BrotliCompressionProvider>();
-                options.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(new[] { "image/svg+xml" });
+                options.Providers.Add<GzipCompressionProvider>();
+                options.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(mimeTypes);
             });
         }
 
-        /// <summary>
-        /// Gzip
-        /// </summary>
-        /// <param name="services"></param>
-        /// <returns></returns>
-        public static IServiceCollection AddGzip(this IServiceCollection services)
-        {
-            return services.AddResponseCompression(options =>
-             {
-                 options.Providers.Add<GzipCompressionProvider>();
-                 options.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(new[]
+        private static readonly string[] mimeTypes = new[]
                  {
                      // Default
                     "text/plain",
@@ -156,7 +145,19 @@ namespace YL.NetCoreApp.Extensions
                     "application/font-eot",
                     "image/jpeg",
                     "image/png"
-                 });
+                 };
+
+        /// <summary>
+        /// Gzip
+        /// </summary>
+        /// <param name="services"></param>
+        /// <returns></returns>
+        public static IServiceCollection AddGzip(this IServiceCollection services)
+        {
+            return services.AddResponseCompression(options =>
+             {
+                 options.Providers.Add<GzipCompressionProvider>();
+                 options.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(mimeTypes);
              }).Configure<GzipCompressionProviderOptions>(options =>
              {
                  options.Level = CompressionLevel.Fastest;

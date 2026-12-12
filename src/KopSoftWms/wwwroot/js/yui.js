@@ -304,6 +304,19 @@
                 });
             });
         },
+        $axiosdelete: function (url, data) {
+            return new Promise(function (resolve, reject) {
+                axios.delete(url, data, {
+                    headers: {
+                        'promise': 'promise'
+                    }
+                }).then(function (response) {
+                    resolve(response);
+                }).catch(function (error) {
+                    reject(error);
+                });
+            });
+        },
         //layer
         layershow: function (title, url, w, h) {
             if (title === null || title === '') {

@@ -6,8 +6,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Dapper" Version="2.1.66" />
-    <PackageReference Include="sqlSugarCore" Version="5.1.4.211" />
+    <PackageReference Include="Dapper" Version="2.1.100" />
+    <PackageReference Include="sqlSugarCore" Version="5.1.4.222" />
   </ItemGroup>
 
   <ItemGroup>
